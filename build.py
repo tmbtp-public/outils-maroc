@@ -79,9 +79,12 @@ def table_prix(data):
                 f'<td>{m["enseigne"]}</td><td class="num">{m["releve"]}</td></tr>'
             )
     return (
+        '<p class="releve-line"><strong>Prix relevés le %s.</strong> Ils changent : '
+        'vérifiez la fiche du revendeur avant de commander, un prix plus vieux que quelques '
+        'jours ne vaut plus rien.</p>'
         '<table><caption>%s</caption><thead><tr><th>Modèle</th><th class="num">Prix</th>'
         '<th>Enseigne</th><th class="num">Relevé le</th></tr></thead><tbody>%s</tbody></table>'
-    ) % (data["note"], "".join(out))
+    ) % (data["releve"], data["note"], "".join(out))
 
 
 HEAD = """<!doctype html>

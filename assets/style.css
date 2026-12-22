@@ -62,3 +62,5 @@ tr.group th{background:#eef2f6;font-size:13px;text-transform:uppercase;letter-sp
   background:var(--accent);color:#fff;font:600 14px/26px ui-sans-serif,system-ui,sans-serif;text-align:center}
 .warn{background:#fdf6e8;border:1px solid #ecd9a8;border-left:4px solid #c98a12;padding:14px 16px;margin:22px 0;font-size:16px}
 .warn strong{display:block;margin-bottom:4px}
+
+.releve-line{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font:15px/1.5 ui-sans-serif,system-ui,sans-serif;color:#22415a;margin:22px 0 4px}
