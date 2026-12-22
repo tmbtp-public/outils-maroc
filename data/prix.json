@@ -1,0 +1,32 @@
+{
+  "releve": "22 décembre 2026",
+  "note": "Prix en dirhams (MAD) relevés le 22 décembre 2026 sur des pages publiques de revendeurs marocains. Les promotions changent vite : vérifiez la fiche avant de commander. Le prix barré est celui affiché avant remise sur la même page.",
+  "items": [
+    {"modele": "Crown CT10128 — 600 W, mandrin 13 mm", "categorie": "filaire", "prix": 355, "prix_barre": 405, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Crown CT10129/10066 — 750 W, mandrin 13 mm", "categorie": "filaire", "prix": 389, "prix_barre": 449, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Bosch GSB 600 — 600 W", "categorie": "filaire", "prix": 409, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Crown CT10126 — rotative 400 W, mandrin 10 mm", "categorie": "filaire", "prix": 359, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Crown CT10143C — rotative 550 W, mandrin 10 mm", "categorie": "filaire", "prix": 439, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Crown CK10 — 600 W + 98 accessoires", "categorie": "filaire", "prix": 796, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Ingco — percussion 680 W, mandrin 13 mm", "categorie": "filaire", "prix": 449, "prix_barre": 499, "enseigne": "Marjane Mall", "releve": "22/12/2026"},
+    {"modele": "Makute ID003 — 610 W, mandrin 13 mm", "categorie": "filaire", "prix": 386, "prix_barre": 399, "enseigne": "Marjane Mall", "releve": "22/12/2026"},
+    {"modele": "Black+Decker — percussion 550 W, mandrin 13 mm", "categorie": "filaire", "prix": 507, "prix_barre": 559, "enseigne": "Marjane Mall", "releve": "22/12/2026"},
+    {"modele": "Ingco ID6808 — 680 W, mandrin 13 mm", "categorie": "filaire", "prix": 299, "enseigne": "Caballus", "releve": "22/12/2026"},
+    {"modele": "VITO VIBE850 — 850 W, mandrin 13 mm", "categorie": "filaire", "prix": 450, "prix_barre": 799, "enseigne": "Electromall", "releve": "22/12/2026"},
+    {"modele": "Bosch GSB 16RE — 750 W, mandrin 13 mm", "categorie": "filaire", "prix": 789, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Bosch GSB 18-2 RE Professional — 800 W", "categorie": "filaire", "prix": 1989, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Bosch GSB 24-2 RE — 1 050 W", "categorie": "filaire", "prix": 2789, "enseigne": "Bricoma", "releve": "22/12/2026"},
+
+    {"modele": "Bosch GO — visseuse 3,6 V", "categorie": "sansfil", "prix": 619, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Visseuse-perceuse sans fil « 1 kg »", "categorie": "sansfil", "prix": 895, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Bosch GSR 120-LI — 12 V, 2 batteries", "categorie": "sansfil", "prix": 1049.17, "prix_barre": 1259, "enseigne": "Bricoma", "releve": "22/12/2026"},
+
+    {"modele": "Perceuse à colonne 350 W, mandrin 13 mm", "categorie": "atelier", "prix": 1850, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Crown CT32020 — colonne 450 W, 16 mm", "categorie": "atelier", "prix": 2749, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Perceuse à colonne 550 W, 16 mm", "categorie": "atelier", "prix": 4349, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Crown CT32030 — perceuse magnétique 1 800 W", "categorie": "atelier", "prix": 8499, "enseigne": "Bricoma", "releve": "22/12/2026"},
+
+    {"modele": "Foret à béton 7 mm", "categorie": "accessoire", "prix": 12, "enseigne": "Bricoma", "releve": "22/12/2026"},
+    {"modele": "Jeu de 5 forets à béton", "categorie": "accessoire", "prix": 30, "enseigne": "Bricoma", "releve": "22/12/2026"}
+  ]
+}
