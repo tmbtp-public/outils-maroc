@@ -123,8 +123,8 @@ HEAD = """<!doctype html>
 FOOT = """</div></main>
 <footer class="site"><div class="wrap">
   <p><strong>{sitename}</strong> — {tagline}. Édition indépendante, Maroc.</p>
-  <p>Les prix publiés sont relevés à la date indiquée sur des pages publiques de revendeurs marocains et peuvent avoir changé depuis. Ce site ne vend pas d'outillage.</p>
-  <p>Aucune commission ne nous est versée aujourd'hui : les liens renvoient vers les revendeurs dont nous citons les prix, et aucun commerçant ne paie pour figurer dans un classement.</p>
+  <p>Les prix publiés sont relevés à la date indiquée sur des pages publiques de revendeurs marocains et peuvent avoir changé depuis. Ce site ne vend rien : il publie des guides et des relevés de prix.</p>
+  <p>Certains liens vers AliExpress sont affiliés : si vous achetez après avoir cliqué, AliExpress nous verse une commission, sans que le prix que vous payez change. Les prix des revendeurs marocains sont relevés sans contrepartie.</p>
   <p><a href="/a-propos.html">À propos</a> · <a href="/contact.html">Contact</a> · <a href="/confidentialite.html">Confidentialité et cookies</a></p>
   <p>Contact : <a href="mailto:{email}">{email}</a> · Dernière mise à jour : {today}</p>
 </div></footer>
@@ -134,34 +134,24 @@ FOOT = """</div></main>
 
 NEXT_STEPS = {
     "guides/quelle-perceuse-acheter-maroc.html": [
-        ("/guides/prix-perceuses-maroc.html", "le relevé de prix des perceuses au Maroc",
-         "Avant de fixer un budget, regardez ce que coûtent réellement les modèles vendus ici :"),
-        ("/guides/perceuse-a-percussion-ou-visseuse.html", "percussion ou visseuse",
-         "Si vous hésitez encore entre les deux familles, la décision tient en une page :"),
+        ("/guides/prix-perceuses-maroc.html", "le relevé de prix des perceuses au Maroc"),
+        ("/guides/perceuse-a-percussion-ou-visseuse.html", "perceuse à percussion ou visseuse"),
     ],
     "guides/prix-perceuses-maroc.html": [
-        ("/guides/quelle-perceuse-acheter-maroc.html", "le guide de choix par usage",
-         "Un prix ne dit pas si l'outil vous convient : le guide de choix part de vos murs et de vos travaux :"),
-        ("/guides/accessoires-perceuse-indispensables.html", "les accessoires à prévoir",
-         "Et le budget ne s'arrête pas à la machine : voici ce qu'il faut ajouter :"),
+        ("/guides/quelle-perceuse-acheter-maroc.html", "le guide de choix par usage"),
+        ("/guides/accessoires-perceuse-indispensables.html", "les forets et chevilles à prévoir"),
     ],
     "guides/perceuse-a-percussion-ou-visseuse.html": [
-        ("/guides/percer-mur-beton-chevilles.html", "percer un mur en béton sans le massacrer",
-         "Une fois la machine choisie, reste le geste : la méthode et les chevilles :"),
-        ("/guides/prix-perceuses-maroc.html", "les prix relevés",
-         "Les deux familles, comparées en dirhams chez les revendeurs marocains :"),
+        ("/guides/percer-mur-beton-chevilles.html", "percer un mur en béton sans le massacrer"),
+        ("/guides/prix-perceuses-maroc.html", "les prix relevés au Maroc"),
     ],
     "guides/percer-mur-beton-chevilles.html": [
-        ("/guides/accessoires-perceuse-indispensables.html", "les forets et chevilles qui vont avec",
-         "Le bon foret et la bonne cheville font plus que la machine :"),
-        ("/guides/perceuse-a-percussion-ou-visseuse.html", "choisir la machine adaptée",
-         "Si votre perceuse n'arrive pas à percer le béton, le problème est peut-être la machine :"),
+        ("/guides/accessoires-perceuse-indispensables.html", "les accessoires indispensables"),
+        ("/guides/quelle-perceuse-acheter-maroc.html", "le guide de choix"),
     ],
     "guides/accessoires-perceuse-indispensables.html": [
-        ("/guides/percer-mur-beton-chevilles.html", "percer un mur en béton",
-         "Les accessoires ne servent à rien sans la méthode :"),
-        ("/guides/quelle-perceuse-acheter-maroc.html", "le guide de choix",
-         "Et si vous partez de zéro, commencez par le choix de la machine :"),
+        ("/guides/percer-mur-beton-chevilles.html", "la méthode et les chevilles"),
+        ("/guides/quelle-perceuse-acheter-maroc.html", "le guide de choix"),
     ],
 }
 
@@ -170,17 +160,18 @@ def next_steps(path):
     items = NEXT_STEPS.get(path.lstrip("/"))
     if not items:
         return ""
-    rows = []
-    for href, label, sentence in items:
-        rows.append(f'<p>{sentence} <a href="{href}">{label}</a>.</p>')
-    return ('<hr><div class="note"><strong>La suite logique</strong>'
-            + "".join(rows) + "</div>")
+    rows = "".join('<p><a href="%s">%s</a></p>' % (href, label) for href, label in items)
+    return '<hr><div class="note"><strong>\u00c0 lire ensuite</strong>' + rows + '</div>'
 
+
+
+def aff_block():
+    return ('<aside class="aff"><h2>Le même genre de produit sur AliExpress</h2><p>AliExpress vend aussi des perforateurs et perceuses, souvent moins cher à l\'achat. Deux choses changent : le prix est affiché en dollars, et depuis le 1<sup>er</sup> juillet 2022 tout achat en ligne est taxé à l\'importation au Maroc, TVA de 20 % comprise, quelle que soit la valeur du colis (voir la <a href="https://aliexpress.tmbtpstudio.com/douane-aliexpress-maroc.html">page douane</a>). Comptez deux à quatre semaines de livraison.</p><p><a class="cta" href="https://rzekl.com/g/1e8d114494a0ebaf6e2316525dc3e8/?ulp=https%3A%2F%2Fwww.aliexpress.com%2Fw%2Fwholesale-rotary-hammer.html&subid=outils" rel="sponsored nofollow noopener" target="_blank">Voir les perforateurs sur AliExpress</a></p><p class="small">Lien affilié : si vous achetez après avoir cliqué, AliExpress nous verse une commission. Le prix que vous payez ne change pas, et aucun revendeur marocain ne paie pour figurer dans nos relevés.</p></aside>')
 
 def render(page, data, today):
     body = page["body"]
-    body = body.replace("{prix_categories}", table_categories(data))
-    body = body.replace("{prix_table}", table_prix(data))
+    body = body.replace("{prix_categories}", table_categories(data) + aff_block())
+    body = body.replace("{prix_table}", table_prix(data) + aff_block())
     body = body.replace("{releve}", data["releve"])
     is_article = page["path"].startswith("/guides/")
     jsonld = json.dumps({
@@ -189,7 +180,7 @@ def render(page, data, today):
         "headline": page["h1"],
         "description": page["description"],
         "datePublished": "2026-12-22",
-        "dateModified": "2026-12-22",
+        "dateModified": datetime.date.today().isoformat(),
         "inLanguage": "fr-MA",
         "author": {"@type": "Organization", "name": SITE["name"]},
         "publisher": {"@type": "Organization", "name": SITE["name"]},
@@ -228,7 +219,7 @@ def main():
         html = render(page, data, today)
         rel = page["path"].lstrip("/") or "index.html"
         total += write(rel, html)
-        urls.append((SITE["base"] + page["path"], "2026-12-22"))
+        urls.append((SITE["base"] + page["path"], datetime.date.today().isoformat()))
     write("404.html", HEAD.format(title="Page introuvable — Outils Maroc",
           description="Cette page n'existe pas.", base=SITE["base"], path="/404.html",
           sitename=SITE["name"], jsonld="{}") +
